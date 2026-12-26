@@ -60,31 +60,33 @@ const showDraw = () => {
     diasableBoxes();
 };
 
-const checkwinner=() => {
-    for (let pattern of winPatterns){
+
+const checkwinner = () => {
+    for (let pattern of winPatterns) {
         let pos1val = boxes[pattern[0]].innerText;
         let pos2val = boxes[pattern[1]].innerText;
-        let pos3val=boxes[pattern[2]].innerText;
-         if (pos1val != "" && pos2val != "" && pos3val != ""){
-            if (pos1val=== pos2val && pos2val ===pos3val ){
-                console.log("Winner",pos1val);
-                showWinner(pos1val);
-            }
-         }
+        let pos3val = boxes[pattern[2]].innerText;
 
+        if (pos1val !== "" && pos2val !== "" && pos3val !== "") {
+            if (pos1val === pos2val && pos2val === pos3val) {
+                console.log("Winner", pos1val);
+                showWinner(pos1val);
+                return;  // Stop checking after finding a winner
+            }
+        }
     }
+
     let emptyCount = 0;
 
-for (let box of boxes) {
-    if (box.innerText === "") {
-        emptyCount++;
+    for (let box of boxes) {
+        if (box.innerText === "") {
+            emptyCount++;
+        }
     }
-}
 
-if (emptyCount === 0) {
-    showDraw();
-}
-
+    if (emptyCount === 0) {
+        showDraw();
+    }
 };
 
 
