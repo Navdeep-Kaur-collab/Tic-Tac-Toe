@@ -23,3 +23,6 @@ A simple and interactive Tic Tac Toe game developed using HTML, CSS and JavaScri
 
 ## Project Link
 [View on GitHub](https://github.com/Navdeep-Kaur-collab/Tic-Tac-Toe)
+## Game Preview
+
+![Tic Tac Toe Game](screenshots/tic-tac-toe.png)
